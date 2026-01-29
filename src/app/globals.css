@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
+@theme {
+  /* Premium Swiss Medical Palette */
+
+  /* Primary: Deep, calming nature green (Trust & Health) */
+  --color-primary: #2C4A3B;
+  --color-primary-foreground: #ffffff;
+
+  /* Secondary: Soft, engaging orange/terracotta (Warmth & Accent) */
+  --color-secondary: #D48C6A;
+  --color-secondary-foreground: #ffffff;
+
+  /* Backgrounds: Warm, paper-like tones instead of stark white */
+  --color-background: #FDFBF7;
+  /* Very light warm beige */
+  --color-item-background: #FFFFFF;
+  /* Pure white for cards */
+
+  /* Text: Softer darks */
+  --color-foreground: #1c1c1e;
+  /* Almost black, but softer */
+  --color-muted-foreground: #6c6c70;
+  /* Elegant grey */
+
+  /* Muted backgrounds for sections */
+  --color-muted: #F0EEE6;
+  /* Slightly darker beige */
+
+  /* Accents */
+  --color-accent: #E8F0EA;
+  /* Very light transparent green */
+  --color-accent-foreground: #2C4A3B;
+
+  /* Typography */
+  --font-serif: var(--font-sans);
+  --font-sans: "Inter", sans-serif;
+
+  /* Spacing & Radius */
+  --radius-xl: 0.75rem;
+  /* 12px for cards */
+  --radius-lg: 0.5rem;
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: 40 10% 98%;
+  --foreground: 0 0% 10%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif), serif;
+  font-weight: 600;
+  /* Default bold for headings */
+  letter-spacing: -0.02em;
+  /* Tighter cleaner look */
+  color: var(--color-primary);
+  /* Headings in primary color typically look premium */
+}
+
+/* Utility for card hover lifts */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
 }
